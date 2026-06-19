@@ -3,6 +3,9 @@ package com.alexgamboa.api.controller;
 import com.alexgamboa.api.dto.ProductRequest;
 import com.alexgamboa.api.dto.ProductResponse;
 import com.alexgamboa.api.service.ProductService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +23,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/products")
+@Tag(name = "Produtos", description = "Gerenciamento de produtos")
 public class ProductController {
 
     private final ProductService productService;
@@ -29,16 +33,20 @@ public class ProductController {
     }
 
     @GetMapping
+    @Operation(summary = "Listar produtos", description = "Retorna todos os produtos ativos (público)")
     public ResponseEntity<List<ProductResponse>> findAll() {
         return ResponseEntity.ok(productService.findAll());
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Buscar produto por ID", description = "Retorna um produto pelo seu identificador (público)")
     public ResponseEntity<ProductResponse> findById(@PathVariable Long id) {
         return ResponseEntity.ok(productService.findById(id));
     }
 
     @PostMapping
+    @Operation(summary = "Criar produto", description = "Cria um novo produto vinculado ao usuário autenticado")
+    @SecurityRequirement(name = "Bearer")
     public ResponseEntity<ProductResponse> create(
             @Valid @RequestBody ProductRequest request,
             Authentication authentication
@@ -50,6 +58,8 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
+    @Operation(summary = "Atualizar produto", description = "Atualiza os dados de um produto existente")
+    @SecurityRequirement(name = "Bearer")
     public ResponseEntity<ProductResponse> update(
             @PathVariable Long id,
             @Valid @RequestBody ProductRequest request
@@ -58,6 +68,8 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Remover produto", description = "Realiza soft-delete do produto (marca como inativo)")
+    @SecurityRequirement(name = "Bearer")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         productService.delete(id);
         return ResponseEntity.noContent().build();

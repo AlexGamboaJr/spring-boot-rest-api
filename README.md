@@ -24,6 +24,25 @@ REST API built with Spring Boot demonstrating production-ready practices: JWT au
 
 ---
 
+## Arquitetura & SOLID
+
+Este projeto aplica os 5 princípios SOLID:
+
+| Princípio | Onde foi aplicado |
+|---|---|
+| **S** — Single Responsibility | Cada classe tem uma responsabilidade: `UserService` só gerencia usuários, `JwtUtil` só gerencia tokens, `JwtFilter` só filtra requisições |
+| **O** — Open/Closed | `UserService` é uma interface — adicionar novo comportamento significa criar nova implementação, não alterar a existente |
+| **L** — Liskov Substitution | `UserServiceImpl` pode ser substituída por qualquer outra implementação de `UserService` sem quebrar o sistema |
+| **I** — Interface Segregation | Interfaces separadas para `UserService` e `ProductService` — nenhuma classe é forçada a implementar métodos que não usa |
+| **D** — Dependency Inversion | Controllers dependem das interfaces (`UserService`, `ProductService`), não das implementações concretas (`UserServiceImpl`) — injeção via construtor |
+
+### Design Patterns utilizados
+- **Repository Pattern** — `UserRepository` e `ProductRepository` abstraem o acesso ao banco
+- **DTO Pattern** — separação entre entidades JPA e objetos de transferência (records Java)
+- **Filter Chain** — `JwtFilter` intercepta requisições sem acoplar a lógica de negócio
+
+---
+
 ## Running Locally
 
 ### Prerequisites

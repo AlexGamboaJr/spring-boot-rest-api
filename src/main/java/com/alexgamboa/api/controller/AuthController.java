@@ -8,6 +8,8 @@ import com.alexgamboa.api.model.User;
 import com.alexgamboa.api.repository.UserRepository;
 import com.alexgamboa.api.security.JwtUtil;
 import com.alexgamboa.api.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/auth")
+@Tag(name = "Autenticação", description = "Registro e login de usuários")
 public class AuthController {
 
     private final UserService userService;
@@ -39,12 +42,14 @@ public class AuthController {
     }
 
     @PostMapping("/register")
+    @Operation(summary = "Registrar usuário", description = "Cria uma nova conta de usuário e retorna os dados cadastrados")
     public ResponseEntity<UserResponse> register(@Valid @RequestBody UserRequest request) {
         UserResponse response = userService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @PostMapping("/login")
+    @Operation(summary = "Login", description = "Autentica o usuário com email e senha e retorna um JWT Bearer token")
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
         User user = userRepository.findByEmail(request.email())
                 .orElseThrow(() -> new RuntimeException("Invalid credentials"));
